@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minCliVersion": "0.2.0",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "node": "24",
   "pnpm": "12.29.0",
   "npm": {
@@ -47,7 +47,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
     "@vitest/browser-playwright": "5.1.2",
-    "astro": "7.5.1",
+    "astro": "7.5.2",
     "babel-plugin-react-compiler": "1.0.0",
     "better-auth": "1.7.30",
     "dotenv-cli": "11.1.0",
@@ -69,7 +69,7 @@
     "vite": "8.4.4",
     "vite-prerender-plugin": "0.5.15",
     "vitest": "5.1.2",
-    "wrangler": "4.173.1",
+    "wrangler": "4.174.0",
     "zod": "4.6.7",
     "zustand": "5.1.0"
   },
