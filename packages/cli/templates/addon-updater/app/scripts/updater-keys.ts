@@ -44,7 +44,8 @@ function run(command: string, args: string[], input?: string) {
 if (!existsSync(KEY)) {
   mkdirSync(path.dirname(KEY), { recursive: true });
   const password = randomBytes(24).toString("base64url");
-  run("pnpm", ["exec", "tauri", "signer", "generate", "--ci", "-w", KEY, "-p", password]);
+  // The password goes as one argument: one that starts with "-" would otherwise read as a flag.
+  run("pnpm", ["exec", "tauri", "signer", "generate", "--ci", "-w", KEY, `--password=${password}`]);
   writeFileSync(PASSWORD, password, { mode: 0o600 });
   console.log(`Made ${KEY}, with its password in ${PASSWORD}. Back both up.`);
 }
