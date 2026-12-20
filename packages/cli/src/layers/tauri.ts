@@ -356,7 +356,7 @@ export const addonUpdater: Layer = (ctx) => {
 /**
  * A title bar of the app's own: on Windows and Linux the native one is off and `AppHeader` draws
  * it, with the window's buttons and room to drag it by; on macOS the native traffic lights sit over
- * the header. Dialogs open below the header and leave it usable.
+ * the header. Dialogs and drawers open below the header and leave it usable.
  */
 export const addonTitlebar: Layer = (ctx): LayerSpec => {
   const app = requireApp(ctx.app);
@@ -401,15 +401,20 @@ export const addonTitlebar: Layer = (ctx): LayerSpec => {
       [`${src}/theme.ts`]: {
         imports: [
           'import { defineSlotRecipe } from "@chakra-ui/react";',
-          'import { dialogAnatomy } from "@chakra-ui/react/anatomy";',
+          'import { dialogAnatomy, drawerAnatomy } from "@chakra-ui/react/anatomy";',
           "",
           'import { BELOW_HEADER } from "#/layout";',
         ],
         theme: [
           "slotRecipes: {",
-          "  // Every dialog opens below the header, which stays usable (`keepHeader`, `layout.ts`).",
+          "  // Every dialog and drawer opens below the header, which stays usable (`keepHeader`,",
+          "  // `layout.ts`).",
           "  dialog: defineSlotRecipe({",
           "    slots: dialogAnatomy.keys(),",
+          "    base: { backdrop: BELOW_HEADER, positioner: BELOW_HEADER },",
+          "  }),",
+          "  drawer: defineSlotRecipe({",
+          "    slots: drawerAnatomy.keys(),",
           "    base: { backdrop: BELOW_HEADER, positioner: BELOW_HEADER },",
           "  }),",
           "},",
@@ -466,12 +471,16 @@ export const addonTitlebar: Layer = (ctx): LayerSpec => {
                       name: `${ui}/dialog`,
                       message: `In apps/${app.name}, import from #/components/ui/dialog, which keeps the app's header usable while a dialog is open.`,
                     },
+                    {
+                      name: `${ui}/drawer`,
+                      message: `In apps/${app.name}, import from #/components/ui/drawer, which keeps the app's header usable while a drawer is open.`,
+                    },
                   ],
                 },
               ],
             },
           },
-          // The app's own dialog wraps the shared one; overrides later in the list win.
+          // The app's own dialog and drawer wrap the shared ones; overrides later in the list win.
           { files: [`${src}/components/ui/**`], rules: { "no-restricted-imports": "off" } },
         ],
       },
@@ -484,10 +493,10 @@ export const addonTitlebar: Layer = (ctx): LayerSpec => {
           `- **\`apps/${app.name}\`'s title bar is its own.** On Windows and Linux the native one is off`,
           "  (`open_main_window` in `src-tauri/src/lib.rs`) and `AppHeader` draws it, with",
           "  `WindowControls`; on macOS the native traffic lights sit over the header. `src/appWindow.ts`",
-          "  says which (`windowFrame`), and Storybook mocks it as Windows. Dialogs open below the header",
-          "  (`src/theme.ts`) and leave it usable: import them from `#/components/ui/dialog`, never the",
-          "  UI package's (oxlint enforces it). A new window gets nothing from `capabilities/` unless a",
-          "  capability names it.",
+          "  says which (`windowFrame`), and Storybook mocks it as Windows. Dialogs and drawers open below",
+          "  the header (`src/theme.ts`) and leave it usable: import them from `#/components/ui/dialog` and",
+          "  `#/components/ui/drawer`, never the UI package's (oxlint enforces it). A new window gets",
+          "  nothing from `capabilities/` unless a capability names it.",
         ].join("\n"),
       },
     ],

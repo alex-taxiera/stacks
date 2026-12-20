@@ -56,7 +56,7 @@ take add-ons with `--with`:
 - `updater` (tauri): in-app updates from the app's own GitHub release, signed with a key that
   `pnpm --filter <app> updater:keys` makes in `~/.tauri`; `--secrets` gives it to GitHub.
 - `titlebar` (tauri): a title bar of the app's own, with the window's buttons, on Windows and
-  Linux; macOS keeps its traffic lights over the header. Dialogs open below it.
+  Linux; macOS keeps its traffic lights over the header. Dialogs and drawers open below it.
 - `screenshots` (tauri): `pnpm --filter <app> screenshots` shoots every story tagged
   `screenshot` from the app's Storybook, in light and dark, into `docs/screenshots/<app>`, with a
   skill that says when and how to retake them.
