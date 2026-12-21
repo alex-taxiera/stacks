@@ -8,7 +8,11 @@
 #   canary is its test, and `stacks new` picks it up from trunk at once.
 # - A passing group with a major bump goes into one "canary/majors" pull request for review,
 #   since a major often wants a template change too.
-# - A failing group gets an issue linking the run. The other groups carry on without it.
+# - A failing group gets an issue linking the run. The other groups carry on without it. The issue
+#   closes itself on the first run where the group no longer fails.
+#
+# Opening the pull request needs the repo's "Allow GitHub Actions to create and approve pull
+# requests" setting (Settings → Actions → General).
 name: Canary
 
 on:
@@ -185,8 +189,10 @@ jobs:
               --title "chore(versions)!: major bumps in ${PASSED// /, }" --body-file body.md
           fi
 
+      # The two steps below run even when a commit or pull request above failed, so that failure
+      # never hides a broken group.
       - name: Report failing groups
-        if: steps.sort.outputs.failed != ''
+        if: ${{ !cancelled() && steps.sort.outputs.failed != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
           FAILED: ${{ steps.sort.outputs.failed }}
@@ -209,3 +215,18 @@ jobs:
               gh issue create --label canary --title "$title" --body-file body.md
             fi
           done
+
+      - name: Close the issues of groups that no longer fail
+        if: ${{ !cancelled() && steps.sort.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FAILED: ${{ steps.sort.outputs.failed }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue list --label canary --state open --limit 100 --json number,title \
+            -q '.[] | "\(.number) \(.title)"' > open.txt
+          while read -r number title; do
+            group=$(echo "$title" | sed -nE 's/^Canary: newer (.+) versions break a scaffold$/\1/p')
+            if [ -z "$group" ] || [[ " $FAILED " == *" $group "* ]]; then continue; fi
+            gh issue close "$number" --comment "Newer $group versions no longer break a scaffold: $RUN"
+          done < open.txt
