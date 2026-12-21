@@ -16,7 +16,7 @@ snapshot: every version in it has been scaffolded, linted, typechecked, tested a
   - It groups the changes (storybook, tanstack, chakra…) and tests each group on its own against
     every stack.
   - Passing minor and patch groups are committed; passing major bumps go into one PR for review;
-    failing groups open an issue.
+    failing groups open an issue, which closes once they stop failing.
   - One broken release never holds the others back.
 - **`--versions`** picks another source:
 
