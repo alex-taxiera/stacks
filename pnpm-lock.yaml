@@ -129,8 +129,8 @@ catalogs:
       specifier: ^5.3.2
       version: 5.3.2
     '@storybook/addon-a11y':
-      specifier: ^10.6.7
-      version: 10.6.7
+      specifier: ^11.0.7
+      version: 11.0.7
     '@storybook/addon-docs':
       specifier: ^10.6.7
       version: 10.6.7
@@ -283,7 +283,7 @@ importers:
         version: 0.2.1
       '@storybook/addon-a11y':
         specifier: 'catalog:'
-        version: 10.6.7(storybook@10.6.7(@types/react@19.3.3)(prettier@3.8.3)(react@19.3.1))
+        version: 11.0.7(storybook@10.6.7(@types/react@19.3.3)(prettier@3.8.3)(react@19.3.1))
       '@storybook/addon-docs':
         specifier: 'catalog:'
         version: 10.6.7(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.7(@types/react@19.3.3)(prettier@3.8.3)(react@19.3.1))
@@ -378,7 +378,7 @@ importers:
         version: 11.14.0(@types/react@19.3.3)(react@19.3.1)(supports-color@10.2.2)
       '@storybook/addon-a11y':
         specifier: 'catalog:'
-        version: 10.6.7(storybook@10.6.7(@types/react@19.3.3)(prettier@3.8.3)(react@19.3.1))
+        version: 11.0.7(storybook@10.6.7(@types/react@19.3.3)(prettier@3.8.3)(react@19.3.1))
       '@storybook/addon-docs':
         specifier: 'catalog:'
         version: 10.6.7(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(storybook@10.6.7(@types/react@19.3.3)(prettier@3.8.3)(react@19.3.1))
@@ -2086,10 +2086,10 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@storybook/addon-a11y@10.6.7':
-    resolution: {integrity: sha512-ARd+bjfOYoICe00+svRgFsCVqV7RbN+wgi8yfRhk31kESR7NnTMBGiZD8vWv/r3xqul/Ddr1uR6mUK4lpH7sqw==}
+  '@storybook/addon-a11y@11.0.7':
+    resolution: {integrity: sha512-jIkuC/nZZA5CvjLA690KO9ynRaUO8nfb5ci8Ph/nPchPTw4grRTrO4tFieB16P/lbwL1WFLwPwxsdZgeFkJx7w==}
     peerDependencies:
-      storybook: ^10.6.7
+      storybook: ^11.0.7
 
   '@storybook/addon-docs@10.6.7':
     resolution: {integrity: sha512-R0SxB+sv99/V1H51JFh5CjiN5Ufpuh8Bho7iT8hhl1NMGLk76BBqq9l63XgCp4d+1k9mXz7BVu7zFLWdf+j/Rg==}
@@ -5895,9 +5895,8 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@storybook/addon-a11y@10.6.7(storybook@10.6.7(@types/react@19.3.3)(prettier@3.8.3)(react@19.3.1))':
+  '@storybook/addon-a11y@11.0.7(storybook@10.6.7(@types/react@19.3.3)(prettier@3.8.3)(react@19.3.1))':
     dependencies:
-      '@storybook/global': 5.0.0
       axe-core: 4.14.0
       storybook: 10.6.7(@types/react@19.3.3)(prettier@3.8.3)(react@19.3.1)
 
