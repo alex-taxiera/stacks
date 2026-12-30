@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minCliVersion": "0.2.0",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "node": "24",
   "pnpm": "12.31.0",
   "npm": {
@@ -27,8 +27,8 @@
     "@tanstack/devtools-vite": "0.8.8",
     "@tanstack/intent": "0.5.7",
     "@tanstack/react-devtools": "0.10.17",
-    "@tanstack/react-query": "5.108.10",
-    "@tanstack/react-query-devtools": "5.108.10",
+    "@tanstack/react-query": "5.108.11",
+    "@tanstack/react-query-devtools": "5.108.11",
     "@tanstack/react-router": "1.172.1",
     "@tanstack/react-router-devtools": "1.167.7",
     "@tanstack/react-router-ssr-query": "1.167.4",
