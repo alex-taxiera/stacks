@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minCliVersion": "0.2.0",
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "node": "24",
   "pnpm": "12.31.0",
   "npm": {
@@ -47,7 +47,7 @@
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
     "@vitest/browser-playwright": "5.1.2",
-    "astro": "7.5.4",
+    "astro": "7.5.5",
     "babel-plugin-react-compiler": "1.0.0",
     "better-auth": "1.7.32",
     "dotenv-cli": "11.1.0",
